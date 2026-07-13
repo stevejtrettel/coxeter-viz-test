@@ -1,0 +1,13 @@
+[project]
+name = "coxeter-viz-test"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "coxeter-viz",
+    "playwright>=1.61.0",
+]
+
+[tool.uv.sources]
+coxeter-viz = { path = "../coxeter-viz/python", editable = true }
