@@ -1,13 +1,14 @@
 [project]
 name = "coxeter-viz-test"
 version = "0.1.0"
-description = "Add your description here"
+description = "Examples exercising the coxeter-groups package"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "coxeter-viz",
-    "playwright>=1.61.0",
+    # the [export] extra brings Playwright (PNG/SVG); HTML needs nothing
+    "coxeter-groups[export]",
 ]
 
+# the package now lives at the coxeter-viz repo ROOT (src-layout), not python/
 [tool.uv.sources]
-coxeter-viz = { path = "../coxeter-viz/python", editable = true }
+coxeter-groups = { path = "../coxeter-viz", editable = true }
