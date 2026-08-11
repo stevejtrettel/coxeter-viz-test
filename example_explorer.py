@@ -1,12 +1,12 @@
-"""Example 3 — the interactive group explorer: the GROUP left unspecified.
+"""Example 3 — the interactive group explorer: fields left as VARIABLES.
 
     uv run python example_explorer.py
 
-Instead of drawing one fixed group, we leave the group *unspecified* — a live
-input — and let the saved page redraw as you type. ``cx.unspecified`` marks a
-field open; dropped into ``cx.polygon`` it opens the polygon's vertex-order
-sequence, with ``[2, 3, 7]`` as the starting value. Everything else (the
-tessellation, the walls) is ordinary and shared by every value the input takes.
+Instead of drawing one fixed figure, we leave fields *variable* — live inputs —
+and let the saved page redraw as you type. ``cx.variable`` marks a field open;
+dropped into ``cx.polygon`` it opens the polygon's vertex-order sequence, and
+passed as ``cayley(depth=...)`` it opens the Cayley graph's word-length depth.
+Everything else is ordinary and shared by every value the inputs take.
 
 Opening ``explorer.html`` shows a text box (top-left) prefilled ``2, 3, 7`` —
 the (2,3,7) hyperbolic triangle tiling. Type a new comma-separated sequence and
@@ -23,18 +23,23 @@ reason in the page, never a crash. Pan/zoom and the SVG/PNG corner export the
 value currently on screen, exactly as for a fixed figure.
 """
 
-from pathlib import Path
 
+# set up the ability to save to "outputs"
+from pathlib import Path
+OUT = Path("outputs")
+
+# our cox group package
 import coxeter_groups as cx
 
-OUT = Path("outputs")
-OUT.mkdir(exist_ok=True)
 
-# The group is a polygon whose vertex-order sequence is left OPEN, defaulting to
-# [2, 3, 7]. The layers below are the ordinary layers — the same drawing for
-# whatever sequence the input holds.
-fig = cx.polygon(cx.unspecified([2,3,2,3]), title="group explorer")
+
+# create a polygon with variable angle data
+# this variable field is a live input in the html, defaulting to 2,3,2,3
+fig = cx.polygon(cx.variable([2,3,2,3]), title="group explorer")
 fig.tessellation(color="parity")
+# the Cayley graph's depth is variable too — a second live input (default 8).
+# the graph is CPU-enumerated (not the GPU fill), so depth visibly grows it.
+fig.cayley(depth=cx.variable(8))
 fig.walls(width=0.04)
 
 out = fig.save(OUT / "explorer.html")
