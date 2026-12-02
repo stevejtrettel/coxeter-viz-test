@@ -45,32 +45,32 @@ for S in ([0, 1], [1, 2], [0, 2], [0, 1, 2]):
 sel = g.parabolic([1, 2], color="#e84a5f")
 print(f"\nhighlighting W_{list(sel.generators)}, order {sel.order()}")
 
-cx.diagram(g, style="artin", highlight=sel).save(OUT / "highlight-diagram.png", scale=3)
+cx.diagram(g, style="artin", highlight=sel).save(OUT / "highlight-diagram.png", scale=3, background="white")
 
 (
     cx.figure(g, model="poincare", title="(2,3,7) with the W_{1,2} cell")
     .tessellation(ball=3.5, color="parity", highlight=sel)
     .walls(width=0.04)
-    .save(OUT / "highlight-tiling.png", scale=3)
+    .save(OUT / "highlight-tiling.png", scale=3, background="white")
 )
 
 (
     cx.figure(g, model="poincare")
     .tessellation(ball=3.5, color="parity", opacity=0.3)
     .cayley(ball=3.5, highlight=sel)
-    .save(OUT / "highlight-cayley.png", scale=3)
+    .save(OUT / "highlight-cayley.png", scale=3, background="white")
 )
 
 # ── a second selection, for contrast ──────────────────────────────────────
 # S = {0,2}: order 7, so a 14-chamber cell -- and a different color, so the two
 # selections stay distinguishable when you put the pictures side by side.
 other = g.parabolic([0, 2], color="#2f6fb7")
-cx.diagram(g, style="artin", highlight=other).save(OUT / "highlight2-diagram.png", scale=3)
+cx.diagram(g, style="artin", highlight=other).save(OUT / "highlight2-diagram.png", scale=3, background="white")
 (
     cx.figure(g, model="poincare")
     .tessellation(ball=3.5, color="parity", highlight=other)
     .walls(width=0.04)
-    .save(OUT / "highlight2-tiling.png", scale=3)
+    .save(OUT / "highlight2-tiling.png", scale=3, background="white")
 )
 
 # ── walls that never meet bound no cell, and the engine says so ───────────
@@ -82,7 +82,7 @@ infinite = pent.parabolic([0, 2])
 print(f"\npentagon W_{list(infinite.generators)}: finite={infinite.is_finite()}")
 
 cx.diagram(pent, style="coxeter", highlight=infinite).save(
-    OUT / "highlight-infinite-diagram.png", scale=3
+    OUT / "highlight-infinite-diagram.png", scale=3, background="white"
 )
 try:
     cx.figure(pent).tessellation(ball=2.5, highlight=infinite).check()

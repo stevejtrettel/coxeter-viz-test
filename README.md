@@ -77,5 +77,10 @@ in whatever you are writing.
   new examples deliberately trigger one and print it.
 - **Diagrams need no realization**, so `cx.diagram` works for groups
   `cx.figure` refuses — rank ≥ 4, free products, non-compact chambers.
+- **PNG backgrounds are transparent by default** — deliberately, so an
+  exported disk composites cleanly onto anything. That reads as *clear*, not
+  white, in most viewers, which can make a light picture (a Cayley graph over a
+  faded tiling) hard to see. Pass `background="white"` to `save()` when you
+  just want to look at it; every PNG in these examples does. SVG is unaffected.
 - **Diagrams have no `.html` yet** (they have no camera to pan or zoom);
   `save('.svg')` and `save('.png')` both work.

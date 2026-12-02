@@ -63,13 +63,13 @@ except cx.CoxeterVizError as e:
     print("   ", e.problems[0]["problem"][:90], "...")
 
 cx.diagram(B4, style="artin").save(OUT / "diagram-b4-artin.svg")
-cx.diagram(B4, style="artin").save(OUT / "diagram-b4-artin.png", scale=3)
+cx.diagram(B4, style="artin").save(OUT / "diagram-b4-artin.png", scale=3, background="white")
 print("cx.diagram draws it anyway -> diagram-b4-artin.svg")
 
 # A free product: two generators with NO relation between them (m = infinity,
 # the -1 sentinel). No compact chamber exists, so again there is no tiling --
 # but the diagram is one dashed edge.
 cx.diagram([[1, -1], [-1, 1]], style="coxeter").save(OUT / "diagram-free-product.svg")
-cx.diagram([[1, -1], [-1, 1]], style="coxeter").save(OUT / "diagram-free-product.png", scale=3)
+cx.diagram([[1, -1], [-1, 1]], style="coxeter").save(OUT / "diagram-free-product.png", scale=3, background="white")
 
 print("wrote 6 SVGs and 2 PNGs to", OUT)
